@@ -1,0 +1,279 @@
+/* ======================================================
+   GLOBAL
+====================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  scroll-behavior: smooth;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+section {
+  padding: 100px 0;
+}
+
+h2 {
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+footer a {
+  text-decoration: none;
+  color: #020617;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ======================================================
+   HERO (FULL SCREEN ONLY)
+====================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(120deg, #f8f9fa 60%, #ffffff 40%);
+  overflow: hidden;
+}
+
+/* ======================================================
+   OTHER SECTIONS (FIT TO CONTENT)
+====================================================== */
+.section-bg {
+  position: relative;
+  background: linear-gradient(120deg, #f8f9fa 60%, #ffffff 40%);
+  overflow: hidden;
+}
+
+/* ======================================================
+   BACKGROUND GLOW (HERO STYLE FOR ALL)
+====================================================== */
+.hero::before,
+.section-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(13, 110, 253, 0.12),
+    transparent 60%
+  );
+  z-index: 0;
+}
+
+.hero > .container,
+.section-bg > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ======================================================
+   HERO TEXT
+====================================================== */
+.hero-text {
+  animation: slideLeft 1s ease forwards;
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Typing effect */
+.typing {
+  border-right: 3px solid #111;
+  padding-right: 5px;
+  white-space: nowrap;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* ======================================================
+   HERO IMAGE + GLOW + FLOAT
+====================================================== */
+.image-glow {
+  position: relative;
+  display: inline-block;
+}
+
+.image-glow::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.4),
+    transparent 70%
+  );
+  filter: blur(25px);
+  z-index: -1;
+}
+
+.hero-img {
+  width: 280px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  animation: floatY 4s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes floatY {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ======================================================
+   BUTTON EFFECT
+====================================================== */
+.hero .btn,
+.section-bg .btn {
+  transition: all 0.3s ease;
+}
+
+.hero .btn:hover,
+.section-bg .btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ======================================================
+   CARDS (PROJECTS / CONTACT)
+====================================================== */
+.section-bg .card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transition: all 0.35s ease;
+}
+
+.section-bg .card:hover {
+  transform: translateY(-8px);
+}
+
+/* ======================================================
+   DARK MODE
+====================================================== */
+.dark {
+  background: #020617;
+  color: #ffffff;
+}
+
+.dark .hero,
+.dark .section-bg {
+  background: linear-gradient(120deg, #020617 60%, #020617 40%);
+}
+
+.dark .hero::before,
+.dark .section-bg::before {
+  background: radial-gradient(
+    circle at top right,
+    rgba(56, 189, 248, 0.15),
+    transparent 60%
+  );
+}
+
+.dark .typing {
+  border-color: #ffffff;
+}
+
+.dark .btn-outline-dark {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.dark .section-bg .card {
+  background: rgba(2, 6, 23, 0.92);
+  color: #ffffff;
+}
+
+/* ======================================================
+   MOBILE RESPONSIVE
+====================================================== */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  .section-bg {
+    text-align: center;
+  }
+
+  .hero-img {
+    width: 220px;
+    height: 300px;
+    margin-top: 30px;
+  }
+
+  .hero-text {
+    animation: fadeUp 1s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* ======================================================
+   SOCIAL LINKS (VISIBILITY FIX)
+====================================================== */
+
+/* Light mode */
+.social-link {
+  color: #111827;          /* Dark text */
+  font-weight: 600;
+  margin-right: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.social-link:hover {
+  color: #0d6efd;          /* Bootstrap primary */
+  text-decoration: underline;
+}
+
+/* Dark mode override */
+.dark .social-link {
+  color: #ffffff;          /* White text */
+}
+
+.dark .social-link:hover {
+  color: #38bdf8;          /* Soft blue */
+}
