@@ -10,12 +10,11 @@
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Blur on scroll */
 .navbar-custom.scrolled {
-  background: rgba(15, 23, 42, 0.75); /* ✅ soft slate blue */
+  background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
 }
 
 /* ===============================
@@ -37,7 +36,6 @@
   font-size: 22px;
   font-weight: 800;
   color: #e5e7eb;
-  text-decoration: none;
   cursor: pointer;
 }
 
@@ -46,20 +44,18 @@
 }
 
 /* ===============================
-   LINKS
+   LINKS (DESKTOP)
 ================================ */
 .nav-links {
   display: flex;
-  align-items: center;
   gap: 26px;
 }
 
 .nav-links span {
-  position: relative;
-  color: #e5e7eb; /* ✅ brighter text */
+  color: #e5e7eb;
   font-size: 15px;
   cursor: pointer;
-  transition: color 0.3s;
+  position: relative;
 }
 
 .nav-links span::after {
@@ -73,42 +69,55 @@
   transition: width 0.3s;
 }
 
-.nav-links span:hover {
-  color: #ffffff;
-}
-
 .nav-links span:hover::after {
   width: 100%;
 }
 
 /* ===============================
-   THEME BUTTON (OPTIONAL)
+   HAMBURGER
 ================================ */
-.theme-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid #38bdf8;
-  background: transparent;
-  color: #38bdf8;
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
   cursor: pointer;
-  transition: 0.3s;
 }
 
-.theme-btn:hover {
-  background: #38bdf8;
-  color: #020617;
+.hamburger span {
+  width: 24px;
+  height: 3px;
+  background: #e5e7eb;
+  border-radius: 2px;
 }
 
 /* ===============================
-   RESPONSIVE
+   MOBILE
 ================================ */
 @media (max-width: 768px) {
-  .nav-links {
-    gap: 18px;
+  .hamburger {
+    display: flex;
   }
 
-  .nav-logo {
-    font-size: 20px;
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 26px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: 0.3s ease;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 }

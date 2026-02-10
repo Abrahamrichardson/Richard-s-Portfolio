@@ -3,6 +3,7 @@ import "./Navbar.css";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -16,6 +17,7 @@ export default function Navbar() {
     const section = document.getElementById(id);
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
+      setMenuOpen(false); // close menu on click
     }
   };
 
@@ -24,15 +26,22 @@ export default function Navbar() {
       <div className="nav-container">
 
         {/* Logo */}
+        <div className="nav-logo" onClick={() => scrollToSection("hero")}>
+          Abraham Richardson<span> .</span> R
+        </div>
+
+        {/* Hamburger */}
         <div
-          className="nav-logo"
-          onClick={() => scrollToSection("hero")}
+          className={`hamburger ${menuOpen ? "active" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
         >
-          Abraham Richardson <span>.</span> R
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
 
         {/* Links */}
-        <div className="nav-links">
+        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
           <span onClick={() => scrollToSection("about")}>About</span>
           <span onClick={() => scrollToSection("skills")}>Skills</span>
           <span onClick={() => scrollToSection("projects")}>Projects</span>
