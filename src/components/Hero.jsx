@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import profile from "../assets/Richard.png";
 import resume from "../assets/RICHARD FULL-STACK.R.pdf (3).pdf";
+import "./Hero.css";
 
 export default function Hero() {
   const roles = [
@@ -29,36 +30,39 @@ export default function Hero() {
   }, [charIndex, index]);
 
   return (
-    <section className="hero">
+    <section className="hero-section">
       <div className="container">
-        <div className="row align-items-center">
+        <div className="hero-grid">
 
           {/* LEFT */}
-          <div className="col-md-6 hero-text">
-            <h1 className="display-4 fw-bold mb-3">
-              Hii I'm Abraham
+          <div className="hero-content">
+            <h1 className="hero-title">
+              Hi, I’m <span>Abraham</span>
             </h1>
 
-            <h4 className="text-secondary mb-4">
-              <span className="typing">{text}</span>
-            </h4>
+            <h3 className="hero-role">
+              <span className="typing-text">{text}</span>
+              <span className="cursor">|</span>
+            </h3>
 
-         <a
-  href={resume}
-  download
-  className="btn btn-dark btn-lg me-3"
->
-  Download Resume
-</a>
+            <p className="hero-desc">
+              Passionate MERN Stack Developer building modern, scalable
+              web applications with clean UI and strong backend logic.
+            </p>
 
+            <div className="hero-buttons">
+              <a href={resume} download className="btn-primary">
+                Download Resume
+              </a>
 
-            <a href="#contact" className="btn btn-outline-dark btn-lg">
-              Contact Me
-            </a>
+              <a href="#contact" className="btn-outline">
+                Contact Me
+              </a>
+            </div>
           </div>
 
           {/* RIGHT */}
-          <div className="col-md-6 text-center hero-image">
+          <div className="hero-image-wrapper">
             <div className="image-glow">
               <img src={profile} alt="Profile" className="hero-img" />
             </div>

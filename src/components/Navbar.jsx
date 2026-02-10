@@ -1,24 +1,44 @@
-export default function Navbar({ toggleDark }) {
+import { useEffect, useState } from "react";
+import "./Navbar.css";
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <nav className="navbar navbar-expand-lg fixed-top bg-white shadow">
-      <div className="container">
-        <a className="navbar-brand fw-bold" href="#">
-          R Abraham Richardson
-        </a>
+    <nav className={`navbar-custom ${scrolled ? "scrolled" : ""}`}>
+      <div className="nav-container">
 
-        <div>
-          <a className="nav-link d-inline mx-2" href="#about">About</a>
-          <a className="nav-link d-inline mx-2" href="#skills">Skills</a>
-          <a className="nav-link d-inline mx-2" href="#projects">Projects</a>
-          <a className="nav-link d-inline mx-2" href="#contact">Contact</a>
-
-          <button
-            onClick={toggleDark}
-            className="btn btn-outline-dark ms-3"
-          >
-            🌙
-          </button>
+        {/* Logo */}
+        <div
+          className="nav-logo"
+          onClick={() => scrollToSection("hero")}
+        >
+          Abraham<span>.</span>
         </div>
+
+        {/* Links */}
+        <div className="nav-links">
+          <span onClick={() => scrollToSection("about")}>About</span>
+          <span onClick={() => scrollToSection("skills")}>Skills</span>
+          <span onClick={() => scrollToSection("projects")}>Projects</span>
+          <span onClick={() => scrollToSection("contact")}>Contact</span>
+        </div>
+
       </div>
     </nav>
   );

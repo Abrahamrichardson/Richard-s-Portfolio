@@ -1,95 +1,110 @@
 import emailjs from "emailjs-com";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import "./Contact.css";
 
 export default function Contact() {
   const formRef = useRef();
+  const [status, setStatus] = useState("idle"); 
+  // idle | sending | success | error
 
   const sendEmail = (e) => {
     e.preventDefault();
+    setStatus("sending");
 
     emailjs
       .sendForm(
-        "service_8ov844a",      // ✅ Service ID
-        "template_hhxv9xk",     // ✅ Template ID
+        "service_8ov844a",
+        "template_hhxv9xk",
         formRef.current,
-        "D0pjiObWI2ZFikSJu"     // ✅ Public Key
+        "D0pjiObWI2ZFikSJu"
       )
       .then(() => {
-        alert("✅ Message sent successfully");
+        setStatus("success");
         formRef.current.reset();
+
+        setTimeout(() => setStatus("idle"), 3000);
       })
-      .catch((error) => {
-        console.error(error);
-        alert("❌ Message failed");
+      .catch(() => {
+        setStatus("error");
       });
   };
 
   return (
-    <section id="contact" className="section-bg">
+    <section id="contact" className="contact-section">
       <div className="container">
 
-        {/* 🔹 Heading */}
-        <h2 className="fw-bold text-center mb-2">
-          Get In Touch
+        <h2 className="contact-title">
+          Let’s <span>Connect</span>
         </h2>
-
-        {/* 🔹 Subtitle */}
-        <p className="text-center text-muted mb-4">
+        <p className="contact-subtitle">
           Open to internships & full-time opportunities
         </p>
 
-        {/* 🔹 Contact Form */}
-        <form
-          ref={formRef}
-          onSubmit={sendEmail}
-          className="row g-3 justify-content-center"
-        >
-          <div className="col-md-5">
-            <input
-              type="text"
-              name="from_name"
-              className="form-control"
-              placeholder="Your Name"
-              required
-            />
-          </div>
+        <div className="contact-card">
+          <form ref={formRef} onSubmit={sendEmail} noValidate>
 
-          <div className="col-md-5">
-            <input
-              type="email"
-              name="from_email"
-              className="form-control"
-              placeholder="Your Email"
-              required
-            />
-          </div>
+            <div className="input-group">
+              <input
+                type="text"
+                name="from_name"
+                required
+                placeholder=" "
+                disabled={status === "sending"}
+              />
+              <label>Your Name</label>
+            </div>
 
-          <div className="col-md-10">
-            <textarea
-              name="message"
-              className="form-control"
-              rows="4"
-              placeholder="Your Message"
-              required
-            ></textarea>
-          </div>
+            <div className="input-group">
+              <input
+                type="email"
+                name="from_email"
+                required
+                placeholder=" "
+                disabled={status === "sending"}
+              />
+              <label>Your Email</label>
+            </div>
 
-          <div className="col-12 text-center">
-            <button className="btn btn-success px-5">
-              Send Message
+            <div className="input-group">
+              <textarea
+                name="message"
+                rows="4"
+                required
+                placeholder=" "
+                disabled={status === "sending"}
+              />
+              <label>Your Message</label>
+            </div>
+
+            {status === "success" && (
+              <p className="status success">
+                ✅ Message sent successfully. I’ll reply soon!
+              </p>
+            )}
+
+            {status === "error" && (
+              <p className="status error">
+                ❌ Something went wrong. Please try again.
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="send-btn"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? "Sending..." : "Send Message 🚀"}
             </button>
-          </div>
-        </form>
+          </form>
+        </div>
 
-        {/* 🔹 WhatsApp Button */}
-        <div className="text-center mt-4">
+        <div className="whatsapp-box">
           <a
-            href="https://wa.me/919500786845"   // 👈 replace with your number
+            href="https://wa.me/919500786845"
             target="_blank"
             rel="noreferrer"
-            className="btn btn-outline-success"
           >
-            📱 Chat on WhatsApp
+            💬 Chat on WhatsApp
           </a>
         </div>
 
