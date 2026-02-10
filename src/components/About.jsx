@@ -34,7 +34,7 @@ export default function About() {
           {/* Right stats */}
           <div className="about-stats">
             <div className="stat-card">
-              <h3>10+</h3>
+              <h3>1+</h3>
               <p>Projects</p>
             </div>
 

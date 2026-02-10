@@ -46,7 +46,7 @@ export default function Skills() {
         "GitHub",
         "Postman",
         "VS Code",
-        "MongoDB Atlas",
+        "AWS",
         "Netlify",
         "Render",
       ],

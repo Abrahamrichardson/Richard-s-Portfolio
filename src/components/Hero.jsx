@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import profile from "../assets/Richard.png";
 import resume from "../assets/RICHARD FULL-STACK.R.pdf (3).pdf";
 import "./Hero.css";
@@ -30,7 +31,7 @@ export default function Hero() {
   }, [charIndex, index]);
 
   return (
-    <section className="hero-section">
+    <section className="hero-section" id="hero">
       <div className="container">
         <div className="hero-grid">
 
@@ -65,6 +66,27 @@ export default function Hero() {
           <div className="hero-image-wrapper">
             <div className="image-glow">
               <img src={profile} alt="Profile" className="hero-img" />
+            </div>
+
+            {/* Socials UNDER image */}
+            <div className="hero-image-socials">
+              <a
+                href="https://github.com/Abrahamrichardson"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+              >
+                <FaGithub />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/r-abraham-richardson-15697b338/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin />
+              </a>
             </div>
           </div>
 

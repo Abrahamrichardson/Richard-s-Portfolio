@@ -1,25 +1,53 @@
+import { FaGithub, FaLinkedin, FaArrowUp } from "react-icons/fa";
+import "./Footer.css";
+
 export default function Footer() {
+  const year = new Date().getFullYear();
+
+  const scrollTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="section-bg">
-  <div className="container text-center py-4">
-        <p className="fw-semibold mb-1">
-          © 2026 Abraham Raja
-        </p>
+    <footer className="footer-section">
+      <div className="footer-container">
 
-        <p className="text-muted mb-2">
-          MERN Stack Developer
-        </p>
+        {/* Name & Role */}
+        <h3 className="footer-name">
+          Abraham <span>Raja</span>
+        </h3>
+        <p className="footer-role">MERN Stack Developer</p>
 
-        <div>
-        <a href="https://github.com/Abrahamrichardson" className="social-link">
-  GitHub
-</a>
+        {/* Social Icons */}
+        <div className="footer-socials">
+          <a
+            href="https://github.com/Abrahamrichardson"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
+            <FaGithub />
+          </a>
 
-<a href="https://www.linkedin.com/in/r-abraham-richardson-15697b338/" className="social-link">
-  LinkedIn
-</a>
-
+          <a
+            href="https://www.linkedin.com/in/r-abraham-richardson-15697b338/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <FaLinkedin />
+          </a>
         </div>
+
+        {/* Copyright */}
+        <p className="footer-copy">
+          © {year} Abraham Raja. All rights reserved.
+        </p>
+
+        {/* Back to top */}
+        <button className="back-to-top" onClick={scrollTop}>
+          <FaArrowUp />
+        </button>
 
       </div>
     </footer>
