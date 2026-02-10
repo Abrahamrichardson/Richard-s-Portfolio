@@ -28,7 +28,7 @@ export default function Navbar() {
           className="nav-logo"
           onClick={() => scrollToSection("hero")}
         >
-          Abraham<span>.</span>
+          Abraham Richardson <span>.</span> R
         </div>
 
         {/* Links */}
